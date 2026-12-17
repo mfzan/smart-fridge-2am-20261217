@@ -19,6 +19,8 @@ LINE = (
 
 
 def main() -> None:
+    # Gate check, mirrored locally: 1-180 UTF-8 characters, one sentence.
+    assert 1 <= len(LINE) <= 180 and LINE.endswith(".")
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8") as fh:
